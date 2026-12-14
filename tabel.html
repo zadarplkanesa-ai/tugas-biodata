@@ -1,46 +1,144 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tabel Siswa - 10 RPL 3</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tabel Siswa | 10 RPL 3</title>
+  <style>
+    * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    body {
+      background: linear-gradient(rgba(15, 23, 42, 0.78), rgba(15, 23, 42, 0.9)),
+                  url('https://unsplash.com') center/cover no-repeat fixed;
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 32px;
+      background: rgba(15, 23, 42, 0.7);
+      backdrop-filter: blur(10px);
+    }
+    .brand { font-weight: 700; font-size: 18px; color: #38bdf8; }
+    .nav-links { display: flex; gap: 20px; }
+    .nav-links a { color: #e2e8f0; text-decoration: none; font-size: 14px; font-weight: 500; }
+    .nav-links a:hover, .nav-links a.active { color: #38bdf8; }
+
+    .wrapper {
+      flex: 1;
+      padding: 30px 20px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+    .card {
+      background: #ffffff;
+      padding: 28px;
+      border-radius: 12px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+      width: 100%;
+      max-width: 1000px;
+      overflow-x: auto;
+    }
+    h2 { color: #1e293b; margin-top: 0; margin-bottom: 18px; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td { border: 1px solid #cbd5e1; padding: 10px 12px; text-align: left; color: #1e293b; }
+    th { background-color: #2563eb; color: #ffffff; }
+    tr:nth-child(even) { background-color: #f8fafc; }
+    .actions { margin-top: 20px; display: flex; gap: 12px; }
+    .btn {
+      padding: 10px 16px; border-radius: 8px; text-decoration: none; font-weight: 600;
+      font-size: 14px; border: none; cursor: pointer; color: white;
+    }
+    .btn-add { background-color: #2563eb; }
+    .btn-reset { background-color: #dc2626; }
+  </style>
 </head>
 <body>
-    <nav>
-        <div class="brand">
-            <h1>10 RPL 3</h1>
-            <span>Portal Biodata Siswa</span>
-        </div>
-        <div>
-            <a href="index.html">Beranda</a>
-            <a href="form.html">Isi Biodata</a>
-            <a href="hasil.html">Hasil Biodata</a>
-            <a href="tabel.html" class="active">Tabel Siswa</a>
-        </div>
-    </nav>
-    <div class="container">
-        <h2>Rekap Tabel Siswa</h2>
-        <div class="table-wrapper">
-            <table>
-                <thead>
-                    <tr>
-                        <th>No</th>
-                        <th>Nama</th>
-                        <th>Alamat</th>
-                        <th>Jurusan</th>
-                        <th>Jenis Kelamin</th>
-                        <th>Fisik</th>
-                        <th>Hobi</th>
-                        <th>No HP</th>
-                        <th>Aksi</th>
-                    </tr>
-                </thead>
-                <tbody id="tabelSiswa"></tbody>
-            </table>
-        </div>
-        <button class="btn btn-danger" type="button" onclick="hapusSemua()">Hapus Semua Data</button>
+
+  <nav>
+    <div class="brand">10 RPL 3</div>
+    <div class="nav-links">
+      <a href="index.html">Beranda</a>
+      <a href="form.html">Isi Biodata</a>
+      <a href="hasil.html">Hasil Biodata</a>
+      <a href="tabel.html" class="active">Tabel Siswa</a>
     </div>
-    <script src="script.js"></script>
+  </nav>
+
+  <div class="wrapper">
+    <div class="card">
+      <h2>Rekap Tabel Biodata Siswa 10 RPL 3</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>No</th>
+            <th>Nama Lengkap</th>
+            <th>Alamat</th>
+            <th>Jenis Kelamin</th>
+            <th>Jurusan</th>
+            <th>Tinggi (cm)</th>
+            <th>Berat (kg)</th>
+            <th>Hobi</th>
+            <th>No HP</th>
+          </tr>
+        </thead>
+        <tbody id="tabelBody">
+          <!-- Data diisi otomatis lewat JavaScript -->
+        </tbody>
+      </table>
+
+      <div class="actions">
+        <a href="form.html" class="btn btn-add">+ Tambah Data Siswa</a>
+        <button onclick="resetData()" class="btn btn-reset">Reset Data Tambahan</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const dataDefault = [
+      {
+        nama: "Agha Raiyan",
+        alamat: "JL.Rimnam Village",
+        gender: "Laki-laki",
+        jurusan: "RPL",
+        tinggi: "167",
+        berat: "67",
+        hobi: "Mancing Perkoro",
+        hp: "086767676767"
+      }
+    ];
+
+    const dataTersimpan = JSON.parse(localStorage.getItem('daftarSiswa')) || [];
+    const semuaData = [...dataDefault, ...dataTersimpan];
+
+    const tbody = document.getElementById('tabelBody');
+    semuaData.forEach((siswa, index) => {
+      const row = `
+        <tr>
+          <td>${index + 1}</td>
+          <td>${siswa.nama}</td>
+          <td>${siswa.alamat}</td>
+          <td>${siswa.gender}</td>
+          <td>${siswa.jurusan}</td>
+          <td>${siswa.tinggi}</td>
+          <td>${siswa.berat}</td>
+          <td>${siswa.hobi}</td>
+          <td>${siswa.hp}</td>
+        </tr>
+      `;
+      tbody.innerHTML += row;
+    });
+
+    function resetData() {
+      localStorage.removeItem('daftarSiswa');
+      localStorage.removeItem('biodataSiswa');
+      location.reload();
+    }
+  </script>
+
 </body>
 </html>
