@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Isi Biodata | 10 RPL 3</title>
+  <title>Isi Biodata | Portal Siswa</title>
   <style>
     * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
     body {
@@ -69,7 +69,7 @@
 <body>
 
   <nav>
-    <div class="brand">10 RPL 3</div>
+    <div class="brand">PORTAL SISWA</div>
     <div class="nav-links">
       <a href="index.html">Beranda</a>
       <a href="form.html" class="active">Isi Biodata</a>
@@ -155,10 +155,8 @@
         hp: document.getElementById('hp').value
       };
 
-      // Simpan data terakhir untuk halaman hasil.html
       localStorage.setItem('biodataSiswa', JSON.stringify(dataBaru));
 
-      // Simpan ke daftar seluruh siswa untuk halaman tabel.html
       const daftarSiswa = JSON.parse(localStorage.getItem('daftarSiswa')) || [];
       daftarSiswa.push(dataBaru);
       localStorage.setItem('daftarSiswa', JSON.stringify(daftarSiswa));
