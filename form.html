@@ -1,71 +1,171 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Isi Biodata - 10 RPL 3</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Isi Biodata | 10 RPL 3</title>
+  <style>
+    * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    body {
+      background: linear-gradient(rgba(15, 23, 42, 0.78), rgba(15, 23, 42, 0.9)),
+                  url('https://unsplash.com') center/cover no-repeat fixed;
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 32px;
+      background: rgba(15, 23, 42, 0.7);
+      backdrop-filter: blur(10px);
+    }
+    .brand { font-weight: 700; font-size: 18px; color: #38bdf8; }
+    .nav-links { display: flex; gap: 20px; }
+    .nav-links a { color: #e2e8f0; text-decoration: none; font-size: 14px; font-weight: 500; }
+    .nav-links a:hover, .nav-links a.active { color: #38bdf8; }
+
+    .wrapper {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 30px 20px;
+    }
+    .container {
+      background: #ffffff;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+      width: 100%;
+      max-width: 500px;
+    }
+    h2 { text-align: center; color: #1e293b; margin-top: 0; margin-bottom: 24px; }
+    .form-group { margin-bottom: 16px; }
+    label { display: block; margin-bottom: 6px; font-weight: 600; color: #334155; font-size: 14px; }
+    input[type="text"], input[type="number"], input[type="tel"], textarea, select {
+      width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 14px;
+    }
+    input:focus, textarea:focus, select:focus { outline: none; border-color: #2563eb; }
+    .radio-group { display: flex; gap: 20px; padding-top: 4px; }
+    .radio-group label { font-weight: normal; display: flex; align-items: center; gap: 6px; cursor: pointer; }
+    .row { display: flex; gap: 15px; }
+    .row .form-group { flex: 1; }
+    .phone-input { display: flex; align-items: center; }
+    .phone-prefix {
+      background: #e2e8f0; padding: 10px 12px; border: 1px solid #cbd5e1; border-right: none;
+      border-radius: 8px 0 0 8px; color: #475569; font-weight: 600; font-size: 14px;
+    }
+    .phone-input input { border-radius: 0 8px 8px 0; }
+    button {
+      width: 100%; padding: 12px; background-color: #2563eb; color: white; border: none;
+      border-radius: 8px; font-size: 16px; font-weight: 600; cursor: pointer; margin-top: 10px;
+    }
+    button:hover { background-color: #1d4ed8; }
+  </style>
 </head>
 <body>
-    <nav>
-        <div class="brand">
-            <h1>10 RPL 3</h1>
-            <span>Portal Biodata Siswa</span>
-        </div>
-        <div>
-            <a href="index.html">Beranda</a>
-            <a href="form.html" class="active">Isi Biodata</a>
-            <a href="hasil.html">Hasil Biodata</a>
-            <a href="tabel.html">Tabel Siswa</a>
-        </div>
-    </nav>
-    <div class="container">
-        <h2>Form Biodata Siswa</h2>
-        <form id="biodataForm">
-            <div class="form-group">
-                <label for="nama">Nama</label>
-                <input type="text" id="nama" required>
-            </div>
-            <div class="form-group">
-                <label for="alamat">Alamat</label>
-                <textarea id="alamat" rows="3" required></textarea>
-            </div>
-            <div class="form-row">
-                <div class="form-group">
-                    <label for="jurusan">Jurusan</label>
-                    <input type="text" id="jurusan" value="RPL" required>
-                </div>
-                <div class="form-group">
-                    <label>Jenis Kelamin</label>
-                    <div class="radio-group">
-                        <label class="radio-item"><input type="radio" name="jk" value="Laki-laki" required> Laki-laki</label>
-                        <label class="radio-item"><input type="radio" name="jk" value="Perempuan"> Perempuan</label>
-                    </div>
-                </div>
-            </div>
-            <div class="form-row">
-                <div class="form-group">
-                    <label for="tinggi">Tinggi Badan (cm)</label>
-                    <input type="number" id="tinggi" min="1" required>
-                </div>
-                <div class="form-group">
-                    <label for="berat">Berat Badan (kg)</label>
-                    <input type="number" id="berat" min="1" required>
-                </div>
-            </div>
-            <div class="form-row">
-                <div class="form-group">
-                    <label for="hobi">Hobi</label>
-                    <input type="text" id="hobi" required>
-                </div>
-                <div class="form-group">
-                    <label for="nohp">No. HP</label>
-                    <input type="tel" id="nohp" required>
-                </div>
-            </div>
-            <button class="btn" type="submit">Simpan Biodata</button>
-        </form>
+
+  <nav>
+    <div class="brand">10 RPL 3</div>
+    <div class="nav-links">
+      <a href="index.html">Beranda</a>
+      <a href="form.html" class="active">Isi Biodata</a>
+      <a href="hasil.html">Hasil Biodata</a>
+      <a href="tabel.html">Tabel Siswa</a>
     </div>
-    <script src="script.js"></script>
+  </nav>
+
+  <div class="wrapper">
+    <div class="container">
+      <h2>Form Biodata Siswa</h2>
+      <form id="biodataForm">
+        <div class="form-group">
+          <label for="nama">Nama Lengkap</label>
+          <input type="text" id="nama" placeholder="Masukkan nama lengkap" required>
+        </div>
+
+        <div class="form-group">
+          <label for="alamat">Alamat Lengkap</label>
+          <textarea id="alamat" rows="3" placeholder="Masukkan alamat tempat tinggal" required></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="jurusan">Jurusan</label>
+          <select id="jurusan" required>
+            <option value="" disabled selected>-- Pilih Jurusan --</option>
+            <option value="RPL">RPL</option>
+            <option value="TKJ">TKJ</option>
+            <option value="DKV">DKV</option>
+            <option value="Akuntansi">Akuntansi</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Jenis Kelamin</label>
+          <div class="radio-group">
+            <label><input type="radio" name="gender" value="Laki-laki" required> Laki-laki</label>
+            <label><input type="radio" name="gender" value="Perempuan"> Perempuan</label>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="form-group">
+            <label for="tinggi">Tinggi Badan (cm)</label>
+            <input type="number" id="tinggi" placeholder="170" required>
+          </div>
+          <div class="form-group">
+            <label for="berat">Berat Badan (kg)</label>
+            <input type="number" id="berat" placeholder="60" required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="hobi">Hobi</label>
+          <input type="text" id="hobi" placeholder="Membaca, Olahraga, dll." required>
+        </div>
+
+        <div class="form-group">
+          <label for="hp">No. Handphone (+62)</label>
+          <div class="phone-input">
+            <span class="phone-prefix">+62</span>
+            <input type="tel" id="hp" placeholder="081234567890" required>
+          </div>
+        </div>
+
+        <button type="submit">Simpan & Pindah Halaman</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById('biodataForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      const dataBaru = {
+        nama: document.getElementById('nama').value,
+        alamat: document.getElementById('alamat').value,
+        jurusan: document.getElementById('jurusan').value,
+        gender: document.querySelector('input[name="gender"]:checked').value,
+        tinggi: document.getElementById('tinggi').value,
+        berat: document.getElementById('berat').value,
+        hobi: document.getElementById('hobi').value,
+        hp: document.getElementById('hp').value
+      };
+
+      // Simpan data terakhir untuk halaman hasil.html
+      localStorage.setItem('biodataSiswa', JSON.stringify(dataBaru));
+
+      // Simpan ke daftar seluruh siswa untuk halaman tabel.html
+      const daftarSiswa = JSON.parse(localStorage.getItem('daftarSiswa')) || [];
+      daftarSiswa.push(dataBaru);
+      localStorage.setItem('daftarSiswa', JSON.stringify(daftarSiswa));
+
+      window.location.href = 'hasil.html';
+    });
+  </script>
+
 </body>
 </html>
