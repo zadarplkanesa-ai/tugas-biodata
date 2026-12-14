@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Tabel Siswa | 10 RPL 3</title>
+  <title>Tabel Siswa | Portal Siswa</title>
   <style>
     * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
     body {
@@ -48,6 +48,7 @@
     th, td { border: 1px solid #cbd5e1; padding: 10px 12px; text-align: left; color: #1e293b; }
     th { background-color: #2563eb; color: #ffffff; }
     tr:nth-child(even) { background-color: #f8fafc; }
+    .empty-msg { text-align: center; color: #64748b; padding: 20px; font-style: italic; }
     .actions { margin-top: 20px; display: flex; gap: 12px; }
     .btn {
       padding: 10px 16px; border-radius: 8px; text-decoration: none; font-weight: 600;
@@ -60,7 +61,7 @@
 <body>
 
   <nav>
-    <div class="brand">10 RPL 3</div>
+    <div class="brand">PORTAL SISWA</div>
     <div class="nav-links">
       <a href="index.html">Beranda</a>
       <a href="form.html">Isi Biodata</a>
@@ -71,7 +72,7 @@
 
   <div class="wrapper">
     <div class="card">
-      <h2>Rekap Tabel Biodata Siswa 10 RPL 3</h2>
+      <h2>Rekap Tabel Biodata Siswa</h2>
       <table>
         <thead>
           <tr>
@@ -87,51 +88,44 @@
           </tr>
         </thead>
         <tbody id="tabelBody">
-          <!-- Data diisi otomatis lewat JavaScript -->
         </tbody>
       </table>
 
       <div class="actions">
         <a href="form.html" class="btn btn-add">+ Tambah Data Siswa</a>
-        <button onclick="resetData()" class="btn btn-reset">Reset Data Tambahan</button>
+        <button onclick="resetData()" class="btn btn-reset">Hapus Semua Data</button>
       </div>
     </div>
   </div>
 
   <script>
-    const dataDefault = [
-      {
-        nama: "Agha Raiyan",
-        alamat: "JL.Rimnam Village",
-        gender: "Laki-laki",
-        jurusan: "RPL",
-        tinggi: "167",
-        berat: "67",
-        hobi: "Mancing Perkoro",
-        hp: "086767676767"
-      }
-    ];
-
-    const dataTersimpan = JSON.parse(localStorage.getItem('daftarSiswa')) || [];
-    const semuaData = [...dataDefault, ...dataTersimpan];
-
+    const daftarSiswa = JSON.parse(localStorage.getItem('daftarSiswa')) || [];
     const tbody = document.getElementById('tabelBody');
-    semuaData.forEach((siswa, index) => {
-      const row = `
+
+    if (daftarSiswa.length === 0) {
+      tbody.innerHTML = `
         <tr>
-          <td>${index + 1}</td>
-          <td>${siswa.nama}</td>
-          <td>${siswa.alamat}</td>
-          <td>${siswa.gender}</td>
-          <td>${siswa.jurusan}</td>
-          <td>${siswa.tinggi}</td>
-          <td>${siswa.berat}</td>
-          <td>${siswa.hobi}</td>
-          <td>${siswa.hp}</td>
+          <td colspan="9" class="empty-msg">Belum ada data siswa yang tersimpan. Silakan isi biodata terlebih dahulu.</td>
         </tr>
       `;
-      tbody.innerHTML += row;
-    });
+    } else {
+      daftarSiswa.forEach((siswa, index) => {
+        const row = `
+          <tr>
+            <td>${index + 1}</td>
+            <td>${siswa.nama}</td>
+            <td>${siswa.alamat}</td>
+            <td>${siswa.gender}</td>
+            <td>${siswa.jurusan}</td>
+            <td>${siswa.tinggi}</td>
+            <td>${siswa.berat}</td>
+            <td>${siswa.hobi}</td>
+            <td>${siswa.hp}</td>
+          </tr>
+        `;
+        tbody.innerHTML += row;
+      });
+    }
 
     function resetData() {
       localStorage.removeItem('daftarSiswa');
