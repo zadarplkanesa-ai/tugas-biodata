@@ -1,45 +1,154 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portal Biodata - 10 RPL 3</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Beranda | Portal Biodata 10 RPL 3</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    body {
+      min-height: 100vh;
+      background: linear-gradient(rgba(15, 23, 42, 0.72), rgba(15, 23, 42, 0.88)),
+                  url('https://unsplash.com') center/cover no-repeat fixed;
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+    }
+    /* Navbar Atas */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 32px;
+      background: rgba(15, 23, 42, 0.6);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .brand {
+      font-weight: 700;
+      font-size: 18px;
+      color: #38bdf8;
+    }
+    .nav-links {
+      display: flex;
+      gap: 20px;
+    }
+    .nav-links a {
+      color: #e2e8f0;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover, .nav-links a.active {
+      color: #38bdf8;
+    }
+
+    /* Konten Tengah */
+    main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 40px 20px;
+    }
+    .profile-pic {
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      border: 3px solid #38bdf8;
+      object-fit: cover;
+      margin-bottom: 16px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+    }
+    h1 {
+      font-size: 30px;
+      margin-bottom: 8px;
+    }
+    .subtitle {
+      font-size: 13px;
+      letter-spacing: 2px;
+      color: #cbd5e1;
+      margin-bottom: 36px;
+      text-transform: uppercase;
+    }
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 20px;
+      width: 100%;
+      max-width: 800px;
+    }
+    .menu-card {
+      background: rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 14px;
+      padding: 28px 20px;
+      text-decoration: none;
+      color: #ffffff;
+      transition: transform 0.25s, background 0.25s, border-color 0.25s;
+    }
+    .menu-card:hover {
+      transform: translateY(-6px);
+      background: rgba(255, 255, 255, 0.22);
+      border-color: #38bdf8;
+    }
+    .menu-card h3 {
+      font-size: 20px;
+      margin-bottom: 8px;
+      color: #38bdf8;
+    }
+    .menu-card p {
+      font-size: 14px;
+      color: #e2e8f0;
+      line-height: 1.5;
+    }
+  </style>
 </head>
 <body>
-    <nav>
-        <div class="brand">
-            <h1>10 RPL 3</h1>
-            <span>Portal Biodata Siswa</span>
-        </div>
-        <div>
-            <a href="index.html" class="active">Beranda</a>
-            <a href="form.html">Isi Biodata</a>
-            <a href="hasil.html">Hasil Biodata</a>
-            <a href="tabel.html">Tabel Siswa</a>
-        </div>
-    </nav>
-    <div class="container">
-        <section class="hero">
-            <h2 class="neon-title">PORTAL BIODATA 10 RPL 3</h2>
-            <p class="subtitle">Kelola data biodata siswa dengan mudah</p>
-            <div class="menu-grid">
-                <a class="menu-card" href="form.html">
-                    <h3>Isi Biodata</h3>
-                    <p>Tambah data siswa baru ke dalam sistem.</p>
-                </a>
-                <a class="menu-card" href="hasil.html">
-                    <h3>Hasil Biodata</h3>
-                    <p>Lihat ringkasan biodata yang telah tersimpan.</p>
-                </a>
-                <a class="menu-card" href="tabel.html">
-                    <h3>Tabel Siswa</h3>
-                    <p>Buka rekap seluruh siswa dalam bentuk tabel.</p>
-                </a>
-            </div>
-        </section>
-    </div>
 
-    <script src="script.js"></script>
+  <nav>
+    <div class="brand">10 RPL 3</div>
+    <div class="nav-links">
+      <a href="index.html" class="active">Beranda</a>
+      <a href="form.html">Isi Biodata</a>
+      <a href="hasil.html">Hasil Biodata</a>
+      <a href="tabel.html">Tabel Siswa</a>
+    </div>
+  </nav>
+
+  <main>
+    <!-- Ganti username GitHub di link ini dengan username GitHub kamu agar foto profilmu muncul -->
+    <img src="https://github.com" alt="Foto Profil" class="profile-pic">
+
+    <h1>Portal Biodata 10 RPL 3</h1>
+    <p class="subtitle">Menjelajahi, Satu Data Dalam Satu Waktu</p>
+
+    <div class="menu-grid">
+      <a href="form.html" class="menu-card">
+        <h3>Isi Biodata</h3>
+        <p>Tambah data siswa baru ke dalam sistem.</p>
+      </a>
+
+      <a href="hasil.html" class="menu-card">
+        <h3>Hasil Biodata</h3>
+        <p>Lihat ringkasan biodata yang telah tersimpan.</p>
+      </a>
+
+      <a href="tabel.html" class="menu-card">
+        <h3>Tabel Siswa</h3>
+        <p>Buka rekap seluruh siswa dalam bentuk tabel.</p>
+      </a>
+    </div>
+  </main>
+
 </body>
 </html>
