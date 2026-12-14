@@ -3,39 +3,43 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tabel Siswa RPL</title>
-    <style>
-        body { font-family: Arial, sans-serif; padding: 20px; background-color: #f4f4f9; }
-        .kotak-tabel { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 0 10px rgba(0,0,0,0.1); max-width: 600px; margin: auto; }
-        table { width: 100%; border-collapse: collapse; margin-top: 15px; }
-        th, td { border: 1px solid #ccc; padding: 10px; text-align: left; }
-        th { background-color: #007BFF; color: white; }
-    </style>
+    <title>Portal Biodata - 10 RPL 3</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div class="kotak-tabel">
-        <h2>Daftar Siswa RPL</h2>
-        <table>
-            <thead>
-                <tr>
-                    <th>No</th>
-                    <th>Nama Lengkap</th>
-                    <th>Jurusan</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td>1</td>
-                    <td>Zada Rahmad Nur Alamsyah</td>
-                    <td>Rekayasa Perangkat Lunak</td>
-                </tr>
-                <tr>
-                    <td>2</td>
-                    <td>Siswa Teladan</td>
-                    <td>Pemrograman Web</td>
-                </tr>
-            </tbody>
-        </table>
+    <nav>
+        <div class="brand">
+            <h1>10 RPL 3</h1>
+            <span>Portal Biodata Siswa</span>
+        </div>
+        <div>
+            <a href="index.html" class="active">Beranda</a>
+            <a href="form.html">Isi Biodata</a>
+            <a href="hasil.html">Hasil Biodata</a>
+            <a href="tabel.html">Tabel Siswa</a>
+        </div>
+    </nav>
+    <div class="container">
+        <section class="hero">
+            <h2 class="neon-title">PORTAL BIODATA 10 RPL 3</h2>
+            <p class="subtitle">Kelola data biodata siswa dengan mudah</p>
+            <div class="menu-grid">
+                <a class="menu-card" href="form.html">
+                    <h3>Isi Biodata</h3>
+                    <p>Tambah data siswa baru ke dalam sistem.</p>
+                </a>
+                <a class="menu-card" href="hasil.html">
+                    <h3>Hasil Biodata</h3>
+                    <p>Lihat ringkasan biodata yang telah tersimpan.</p>
+                </a>
+                <a class="menu-card" href="tabel.html">
+                    <h3>Tabel Siswa</h3>
+                    <p>Buka rekap seluruh siswa dalam bentuk tabel.</p>
+                </a>
+            </div>
+        </section>
     </div>
+
+    <script src="script.js"></script>
 </body>
 </html>

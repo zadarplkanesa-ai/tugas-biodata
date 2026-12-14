@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Isi Biodata - 10 RPL 3</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav>
+        <div class="brand">
+            <h1>10 RPL 3</h1>
+            <span>Portal Biodata Siswa</span>
+        </div>
+        <div>
+            <a href="index.html">Beranda</a>
+            <a href="form.html" class="active">Isi Biodata</a>
+            <a href="hasil.html">Hasil Biodata</a>
+            <a href="tabel.html">Tabel Siswa</a>
+        </div>
+    </nav>
+    <div class="container">
+        <h2>Form Biodata Siswa</h2>
+        <form id="biodataForm">
+            <div class="form-group">
+                <label for="nama">Nama</label>
+                <input type="text" id="nama" required>
+            </div>
+            <div class="form-group">
+                <label for="alamat">Alamat</label>
+                <textarea id="alamat" rows="3" required></textarea>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="jurusan">Jurusan</label>
+                    <input type="text" id="jurusan" value="RPL" required>
+                </div>
+                <div class="form-group">
+                    <label>Jenis Kelamin</label>
+                    <div class="radio-group">
+                        <label class="radio-item"><input type="radio" name="jk" value="Laki-laki" required> Laki-laki</label>
+                        <label class="radio-item"><input type="radio" name="jk" value="Perempuan"> Perempuan</label>
+                    </div>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="tinggi">Tinggi Badan (cm)</label>
+                    <input type="number" id="tinggi" min="1" required>
+                </div>
+                <div class="form-group">
+                    <label for="berat">Berat Badan (kg)</label>
+                    <input type="number" id="berat" min="1" required>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="hobi">Hobi</label>
+                    <input type="text" id="hobi" required>
+                </div>
+                <div class="form-group">
+                    <label for="nohp">No. HP</label>
+                    <input type="tel" id="nohp" required>
+                </div>
+            </div>
+            <button class="btn" type="submit">Simpan Biodata</button>
+        </form>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
